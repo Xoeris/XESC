@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="assistant_bg">#1C1C1E</color>
+    <color name="assistant_panel">#2C2C2E</color>
+    <color name="assistant_bubble_her">#2C2C2E</color>
+    <color name="assistant_bubble_me">#FFD600</color>
+    <color name="assistant_text_primary">#FFFFFF</color>
+    <color name="assistant_text_secondary">#AEAEB2</color>
+    <color name="assistant_glass_border">#30FFFFFF</color>
+</resources>

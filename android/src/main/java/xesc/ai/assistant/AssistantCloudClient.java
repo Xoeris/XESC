@@ -1,4 +1,4 @@
-package xesc.ai.sarah;
+package xesc.ai.assistant;
 
 import android.content.Context;
 import android.util.Log;
@@ -15,40 +15,40 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Android client communicating with api.xoeris.com/api/sarah/*.
+ * Android client communicating with the account backend/api/assistant/*.
  * Supports chat, speak, command, and downloading rendered MP3 lines.
  */
-public final class SarahCloudClient {
-    private static final String TAG = "SarahCloudClient";
+public final class AssistantCloudClient {
+    private static final String TAG = "AssistantCloudClient";
     private final Context context;
 
     public interface PartListener {
         void onPart(String text, String mood, String audioUrl) throws Exception;
     }
 
-    public SarahCloudClient(Context context) {
+    public AssistantCloudClient(Context context) {
         this.context = context.getApplicationContext();
     }
 
     public void chat(String message, PartListener listener) throws Exception {
-        JSONObject res = post("/api/sarah/chat", new JSONObject().put("message", message));
+        JSONObject res = post("/api/assistant/chat", new JSONObject().put("message", message));
         follow(res.getString("id"), listener);
     }
 
     public void command(String text, PartListener listener) throws Exception {
-        JSONObject res = post("/api/sarah/command", new JSONObject().put("text", text));
+        JSONObject res = post("/api/assistant/command", new JSONObject().put("text", text));
         follow(res.getString("id"), listener);
     }
 
     public String speak(String text, String mood) throws Exception {
-        JSONObject res = post("/api/sarah/speak", new JSONObject().put("text", text).put("mood", mood));
+        JSONObject res = post("/api/assistant/speak", new JSONObject().put("text", text).put("mood", mood));
         if ("done".equals(res.optString("status"))) {
             return res.getString("audioUrl");
         }
         String id = res.getString("id");
         long deadline = System.currentTimeMillis() + 60_000;
         while (System.currentTimeMillis() < deadline) {
-            JSONObject job = get("/api/sarah/job/" + id);
+            JSONObject job = get("/api/assistant/job/" + id);
             if ("done".equals(job.optString("status"))) {
                 return job.getString("audioUrl");
             }
@@ -64,7 +64,7 @@ public final class SarahCloudClient {
         long deadline = System.currentTimeMillis() + 180_000;
         int seen = 0;
         while (System.currentTimeMillis() < deadline) {
-            JSONObject job = get("/api/sarah/job/" + id);
+            JSONObject job = get("/api/assistant/job/" + id);
             JSONArray parts = job.optJSONArray("parts");
             if (parts != null) {
                 for (; seen < parts.length(); seen++) {
@@ -89,12 +89,12 @@ public final class SarahCloudClient {
     }
 
     public void download(String audioUrl, File destination) throws Exception {
-        String fullUrl = audioUrl.startsWith("http") ? audioUrl : SarahConfig.SERVER + audioUrl;
+        String fullUrl = audioUrl.startsWith("http") ? audioUrl : AssistantConfig.SERVER + audioUrl;
         HttpURLConnection conn = (HttpURLConnection) new URL(fullUrl).openConnection();
         conn.setRequestMethod("GET");
         conn.setConnectTimeout(15000);
         conn.setReadTimeout(30000);
-        conn.setRequestProperty("Authorization", "Bearer " + SarahConfig.getKey(context));
+        conn.setRequestProperty("Authorization", "Bearer " + AssistantConfig.getKey(context));
         int code = conn.getResponseCode();
         if (code < 200 || code >= 300) {
             throw new Exception("HTTP " + code + " downloading " + audioUrl);
@@ -114,13 +114,13 @@ public final class SarahCloudClient {
 
     private JSONObject post(String endpoint, JSONObject payload) throws Exception {
         byte[] bytes = payload.toString().getBytes(StandardCharsets.UTF_8);
-        HttpURLConnection conn = (HttpURLConnection) new URL(SarahConfig.SERVER + endpoint).openConnection();
+        HttpURLConnection conn = (HttpURLConnection) new URL(AssistantConfig.SERVER + endpoint).openConnection();
         conn.setRequestMethod("POST");
         conn.setDoOutput(true);
         conn.setConnectTimeout(15000);
         conn.setReadTimeout(30000);
         conn.setRequestProperty("Content-Type", "application/json");
-        conn.setRequestProperty("Authorization", "Bearer " + SarahConfig.getKey(context));
+        conn.setRequestProperty("Authorization", "Bearer " + AssistantConfig.getKey(context));
         try (OutputStream out = conn.getOutputStream()) {
             out.write(bytes);
         }
@@ -134,11 +134,11 @@ public final class SarahCloudClient {
     }
 
     private JSONObject get(String endpoint) throws Exception {
-        HttpURLConnection conn = (HttpURLConnection) new URL(SarahConfig.SERVER + endpoint).openConnection();
+        HttpURLConnection conn = (HttpURLConnection) new URL(AssistantConfig.SERVER + endpoint).openConnection();
         conn.setRequestMethod("GET");
         conn.setConnectTimeout(15000);
         conn.setReadTimeout(30000);
-        conn.setRequestProperty("Authorization", "Bearer " + SarahConfig.getKey(context));
+        conn.setRequestProperty("Authorization", "Bearer " + AssistantConfig.getKey(context));
         int code = conn.getResponseCode();
         InputStream stream = (code >= 200 && code < 300) ? conn.getInputStream() : conn.getErrorStream();
         String resp = readString(stream);

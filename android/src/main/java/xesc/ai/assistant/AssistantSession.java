@@ -1,4 +1,4 @@
-package xesc.ai.sarah;
+package xesc.ai.assistant;
 
 import android.content.Context;
 import android.os.Handler;
@@ -11,11 +11,11 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.LinkedBlockingQueue;
 
 /**
- * Coordinates Sarah conversation session across all Android apps.
- * Streams sentences from the laptop through CloudClient and plays each with SarahVoicePlayer.
+ * Coordinates Assistant conversation session across all Android apps.
+ * Streams sentences from the laptop through CloudClient and plays each with AssistantVoicePlayer.
  */
-public final class SarahSession {
-    private static final String TAG = "SarahSession";
+public final class AssistantSession {
+    private static final String TAG = "AssistantSession";
     private static final String[] END = new String[0];
 
     public interface Listener {
@@ -29,15 +29,15 @@ public final class SarahSession {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final ExecutorService network = Executors.newSingleThreadExecutor();
     private final ExecutorService speaker = Executors.newSingleThreadExecutor();
-    private final SarahVoicePlayer voice;
-    private final SarahLineLibrary library;
+    private final AssistantVoicePlayer voice;
+    private final AssistantLineLibrary library;
     private BlockingQueue<String[]> sentences = new LinkedBlockingQueue<>();
     private volatile boolean cancelled;
 
-    public SarahSession(Context context) {
+    public AssistantSession(Context context) {
         this.context = context.getApplicationContext();
-        this.voice = new SarahVoicePlayer(this.context);
-        this.library = new SarahLineLibrary(this.context);
+        this.voice = new AssistantVoicePlayer(this.context);
+        this.library = new AssistantLineLibrary(this.context);
     }
 
     public void stop() {
@@ -53,7 +53,7 @@ public final class SarahSession {
         sentences = new LinkedBlockingQueue<>();
         ui.post(listener::onThinking);
 
-        final SarahCloudClient cloud = new SarahCloudClient(context);
+        final AssistantCloudClient cloud = new AssistantCloudClient(context);
 
         // Background audio playback thread
         speaker.execute(() -> {
@@ -73,7 +73,7 @@ public final class SarahSession {
             try {
                 StringBuilder accum = new StringBuilder();
                 final String[] firstMood = new String[]{"neutral"};
-                SarahCloudClient.PartListener onPart = (sentence, mood, audioUrl) -> {
+                AssistantCloudClient.PartListener onPart = (sentence, mood, audioUrl) -> {
                     if (cancelled) return;
                     if (accum.length() > 0) accum.append(" ");
                     accum.append(sentence);
@@ -95,8 +95,8 @@ public final class SarahSession {
         });
     }
 
-    private void play(SarahCloudClient cloud, String text, String mood, String audioUrl) {
-        String h = SarahLineLibrary.hash(text, mood);
+    private void play(AssistantCloudClient cloud, String text, String mood, String audioUrl) {
+        String h = AssistantLineLibrary.hash(text, mood);
         File cached = library.cacheFile(h);
         try {
             if (!cached.exists()) {

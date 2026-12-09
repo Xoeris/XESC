@@ -1,4 +1,4 @@
-package xesc.ai.sarah;
+package xesc.ai.assistant;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -11,8 +11,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/** Sarah's Canvas renderer with dotted glowing particles. */
-public final class SarahOrbView extends View {
+/** Assistant's Canvas renderer with dotted glowing particles. */
+public final class AssistantOrbView extends View {
     public static final int BREATHING = 0, LISTENING = 1, WORKING = 2, SPEAKING = 3, REFUSED = 4;
     private static final double GOLDEN = Math.PI * (3 - Math.sqrt(5));
     private final Paint dotPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -23,7 +23,7 @@ public final class SarahOrbView extends View {
     private float level;
     private long started = System.nanoTime();
 
-    public SarahOrbView(Context context) {
+    public AssistantOrbView(Context context) {
         super(context);
         setLayerType(View.LAYER_TYPE_SOFTWARE, null);
     }

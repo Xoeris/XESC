@@ -1,4 +1,4 @@
-package xesc.ai.sarah;
+package xesc.ai.assistant;
 
 import android.content.Context;
 import android.media.AudioAttributes;
@@ -7,12 +7,12 @@ import android.util.Log;
 import java.io.File;
 
 /** Plays downloaded voice line MP3s through Android USAGE_ASSISTANT. */
-public final class SarahVoicePlayer {
-    private static final String TAG = "SarahVoicePlayer";
+public final class AssistantVoicePlayer {
+    private static final String TAG = "AssistantVoicePlayer";
     private final Context context;
     private MediaPlayer player;
 
-    public SarahVoicePlayer(Context context) {
+    public AssistantVoicePlayer(Context context) {
         this.context = context.getApplicationContext();
     }
 
@@ -38,7 +38,7 @@ public final class SarahVoicePlayer {
             mp.setDataSource(file.getPath());
             mp.setOnCompletionListener(mediaPlayer -> {
                 mediaPlayer.release();
-                synchronized (SarahVoicePlayer.this) {
+                synchronized (AssistantVoicePlayer.this) {
                     if (player == mediaPlayer) player = null;
                 }
                 if (onCompletion != null) onCompletion.run();

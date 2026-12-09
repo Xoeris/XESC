@@ -1,15 +1,15 @@
-package xesc.ai.sarah;
+package xesc.ai.assistant;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 
-/** Configuration for Sarah cloud communication via api.xoeris.com. */
-public final class SarahConfig {
-    public static final String SERVER = "https://api.xoeris.com";
-    private static final String PREF_NAME = "sarah";
+/** Configuration for Assistant cloud communication via the account backend. */
+public final class AssistantConfig {
+    public static final String SERVER = "";
+    private static final String PREF_NAME = "assistant";
     private static final String KEY_DEVICE_KEY = "deviceKey";
 
-    private SarahConfig() {}
+    private AssistantConfig() {}
 
     private static SharedPreferences prefs(Context c) {
         return c.getApplicationContext().getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);

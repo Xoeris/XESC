@@ -12,7 +12,7 @@
     <LinearLayout android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:background="@drawable/sarah_glass_shade"
+        android:background="@drawable/assistant_glass_shade"
         android:padding="16dp">
 
         <!-- Header bar with Title, Orb and Status -->
@@ -24,7 +24,7 @@
             android:paddingBottom="8dp">
 
             <FrameLayout
-                android:id="@+id/sarah_orb_container"
+                android:id="@+id/assistant_orb_container"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:layout_marginEnd="12dp"/>
@@ -36,42 +36,42 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/sarah_title"
+                    android:id="@+id/assistant_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Sarah"
+                    android:text="Assistant"
                     android:textStyle="bold"
                     android:textSize="20sp"
-                    android:textColor="@color/sarah_text_primary"/>
+                    android:textColor="@color/assistant_text_primary"/>
 
                 <TextView
-                    android:id="@+id/sarah_status"
+                    android:id="@+id/assistant_status"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Linked to Laptop"
                     android:textSize="12sp"
-                    android:textColor="@color/sarah_text_secondary"/>
+                    android:textColor="@color/assistant_text_secondary"/>
             </LinearLayout>
 
             <TextView
-                android:id="@+id/sarah_close_btn"
+                android:id="@+id/assistant_close_btn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="✕"
                 android:textSize="20sp"
-                android:textColor="@color/sarah_text_secondary"
+                android:textColor="@color/assistant_text_secondary"
                 android:padding="8dp"/>
         </LinearLayout>
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/sarah_glass_border"
+            android:background="@color/assistant_glass_border"
             android:layout_marginBottom="8dp"/>
 
         <!-- Messages list -->
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/sarah_msg_list"
+            android:id="@+id/assistant_msg_list"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
@@ -86,26 +86,26 @@
             android:paddingTop="8dp">
 
             <EditText
-                android:id="@+id/sarah_input"
+                android:id="@+id/assistant_input"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
                 android:layout_weight="1"
-                android:background="@drawable/sarah_input_bg"
-                android:hint="Talk to Sarah..."
-                android:textColorHint="@color/sarah_text_secondary"
-                android:textColor="@color/sarah_text_primary"
+                android:background="@drawable/assistant_input_bg"
+                android:hint="Talk to Assistant..."
+                android:textColorHint="@color/assistant_text_secondary"
+                android:textColor="@color/assistant_text_primary"
                 android:paddingStart="18dp"
                 android:paddingEnd="18dp"
                 android:singleLine="true"
                 android:imeOptions="actionSend"/>
 
             <ImageButton
-                android:id="@+id/sarah_send_btn"
+                android:id="@+id/assistant_send_btn"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:layout_marginStart="8dp"
-                android:background="@drawable/sarah_send_bg"
-                android:src="@drawable/sarah_ic_send"
+                android:background="@drawable/assistant_send_bg"
+                android:src="@drawable/assistant_ic_send"
                 android:contentDescription="Send"/>
         </LinearLayout>
     </LinearLayout>

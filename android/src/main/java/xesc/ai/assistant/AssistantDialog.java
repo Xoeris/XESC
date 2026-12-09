@@ -1,4 +1,4 @@
-package xesc.ai.sarah;
+package xesc.ai.assistant;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -24,15 +24,15 @@ import java.util.List;
 import xesc.R;
 
 /**
- * Universal Sarah bottom-sheet overlay dialog callable from any Xoeris app activity.
+ * Universal Assistant bottom-sheet overlay dialog callable from any Xoeris app activity.
  */
-public final class SarahDialog {
+public final class AssistantDialog {
     private final Activity activity;
     private final Dialog dialog;
     private final Handler ui = new Handler(Looper.getMainLooper());
-    private final SarahSession session;
+    private final AssistantSession session;
     private final MsgAdapter adapter = new MsgAdapter();
-    private SarahOrbView orb;
+    private AssistantOrbView orb;
     private TextView statusText;
     private EditText input;
     private RecyclerView list;
@@ -40,18 +40,18 @@ public final class SarahDialog {
 
     public static void show(Activity activity) {
         if (activity == null || activity.isFinishing()) return;
-        new SarahDialog(activity).display();
+        new AssistantDialog(activity).display();
     }
 
-    private SarahDialog(Activity activity) {
+    private AssistantDialog(Activity activity) {
         this.activity = activity;
-        this.session = new SarahSession(activity);
+        this.session = new AssistantSession(activity);
         this.dialog = new Dialog(activity);
     }
 
     private void display() {
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        View root = LayoutInflater.from(activity).inflate(R.layout.sarah_dialog_sheet, null);
+        View root = LayoutInflater.from(activity).inflate(R.layout.assistant_dialog_sheet, null);
         dialog.setContentView(root);
 
         Window win = dialog.getWindow();
@@ -61,21 +61,21 @@ public final class SarahDialog {
             win.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         }
 
-        FrameLayout orbContainer = root.findViewById(R.id.sarah_orb_container);
-        orb = new SarahOrbView(activity);
+        FrameLayout orbContainer = root.findViewById(R.id.assistant_orb_container);
+        orb = new AssistantOrbView(activity);
         orbContainer.addView(orb, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        statusText = root.findViewById(R.id.sarah_status);
-        input = root.findViewById(R.id.sarah_input);
-        list = root.findViewById(R.id.sarah_msg_list);
+        statusText = root.findViewById(R.id.assistant_status);
+        input = root.findViewById(R.id.assistant_input);
+        list = root.findViewById(R.id.assistant_msg_list);
 
         LinearLayoutManager lm = new LinearLayoutManager(activity);
         lm.setStackFromEnd(true);
         list.setLayoutManager(lm);
         list.setAdapter(adapter);
 
-        root.findViewById(R.id.sarah_close_btn).setOnClickListener(v -> dialog.dismiss());
-        root.findViewById(R.id.sarah_send_btn).setOnClickListener(v -> submit());
+        root.findViewById(R.id.assistant_close_btn).setOnClickListener(v -> dialog.dismiss());
+        root.findViewById(R.id.assistant_send_btn).setOnClickListener(v -> submit());
         input.setOnEditorActionListener((v, id, e) -> {
             if (id == EditorInfo.IME_ACTION_SEND) {
                 submit();
@@ -86,7 +86,7 @@ public final class SarahDialog {
 
         dialog.setOnDismissListener(d -> session.stop());
 
-        adapter.add("Hi Acel, Sarah is here on your laptop. How can I help you?", false);
+        adapter.add("Hi Acel, Assistant is here on your laptop. How can I help you?", false);
         dialog.show();
         if (win != null) {
             // The backdrop is the screen behind the sheet.
@@ -99,37 +99,37 @@ public final class SarahDialog {
         if (text.isEmpty() || isBusy) return;
         input.setText("");
         isBusy = true;
-        orb.setMode(SarahOrbView.LISTENING);
+        orb.setMode(AssistantOrbView.LISTENING);
         adapter.add(text, true);
         final int pos = adapter.add("...", false);
         list.scrollToPosition(adapter.getItemCount() - 1);
 
-        session.ask(text, new SarahSession.Listener() {
+        session.ask(text, new AssistantSession.Listener() {
             @Override
             public void onThinking() {
-                orb.setMode(SarahOrbView.WORKING);
+                orb.setMode(AssistantOrbView.WORKING);
                 statusText.setText("Thinking on laptop...");
             }
 
             @Override
             public void onReply(String textSoFar, String mood) {
-                orb.setMode(SarahOrbView.SPEAKING);
+                orb.setMode(AssistantOrbView.SPEAKING);
                 orb.setMood(mood);
                 adapter.update(pos, textSoFar);
                 list.scrollToPosition(adapter.getItemCount() - 1);
-                statusText.setText("Sarah (" + mood + ")");
+                statusText.setText("Assistant (" + mood + ")");
             }
 
             @Override
             public void onSpoken() {
-                orb.setMode(SarahOrbView.BREATHING);
+                orb.setMode(AssistantOrbView.BREATHING);
                 statusText.setText("Linked to Laptop");
                 isBusy = false;
             }
 
             @Override
             public void onFailed(String message) {
-                orb.setMode(SarahOrbView.REFUSED);
+                orb.setMode(AssistantOrbView.REFUSED);
                 adapter.update(pos, "Couldn't reach laptop: " + message);
                 statusText.setText("Offline / Error");
                 isBusy = false;
@@ -163,15 +163,15 @@ public final class SarahDialog {
         @NonNull
         @Override
         public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return new VH(LayoutInflater.from(parent.getContext()).inflate(R.layout.sarah_item_msg, parent, false));
+            return new VH(LayoutInflater.from(parent.getContext()).inflate(R.layout.assistant_item_msg, parent, false));
         }
 
         @Override
         public void onBindViewHolder(@NonNull VH holder, int position) {
             Msg m = list.get(position);
             holder.text.setText(m.text);
-            holder.text.setBackgroundResource(m.isMine ? R.drawable.sarah_bubble_me : R.drawable.sarah_bubble_her);
-            holder.text.setTextColor(holder.itemView.getContext().getColor(m.isMine ? R.color.sarah_yellow_on_primary : R.color.sarah_text_primary));
+            holder.text.setBackgroundResource(m.isMine ? R.drawable.assistant_bubble_me : R.drawable.assistant_bubble_her);
+            holder.text.setTextColor(holder.itemView.getContext().getColor(m.isMine ? R.color.assistant_yellow_on_primary : R.color.assistant_text_primary));
             FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) holder.text.getLayoutParams();
             lp.gravity = m.isMine ? Gravity.END : Gravity.START;
         }
@@ -181,7 +181,7 @@ public final class SarahDialog {
 
         static final class VH extends RecyclerView.ViewHolder {
             final TextView text;
-            VH(View v) { super(v); text = v.findViewById(R.id.sarah_msg_text); }
+            VH(View v) { super(v); text = v.findViewById(R.id.assistant_msg_text); }
         }
     }
 }

@@ -1,15 +1,15 @@
-package xesc.ai.sarah;
+package xesc.ai.assistant;
 
 import android.content.Context;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
-/** Local cache of Sarah's speech line recordings on Android. */
-public final class SarahLineLibrary {
+/** Local cache of Assistant's speech line recordings on Android. */
+public final class AssistantLineLibrary {
     private final Context context;
 
-    public SarahLineLibrary(Context context) {
+    public AssistantLineLibrary(Context context) {
         this.context = context.getApplicationContext();
     }
 
@@ -25,7 +25,7 @@ public final class SarahLineLibrary {
     }
 
     private File folder() {
-        File dir = new File(context.getCacheDir(), "sarah_lines");
+        File dir = new File(context.getCacheDir(), "assistant_lines");
         if (!dir.exists()) dir.mkdirs();
         return dir;
     }
