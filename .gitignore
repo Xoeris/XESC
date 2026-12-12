@@ -23,8 +23,8 @@ obj/
 publish/
 **/bin/Debug/
 **/bin/Release/
-**/android/**/build/
-**/android/build/
+**/Android/**/build/
+**/Android/build/
 # <<<
 
 # Remo cache

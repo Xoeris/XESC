@@ -37,7 +37,7 @@ is not mistaken for either language.
 
 ## Architecture and flows
 
-The diagrams follow the code in `android/src/main/java/xesc/ai`. The assistant dialog and the command layer are separate
+The diagrams follow the code in `Android/src/main/java/xesc/ai`. The assistant dialog and the command layer are separate
 pieces: the dialog talks only to the server, and `CommandsAetheris.execute` is called by the host app with text from the
 voice engine.
 
